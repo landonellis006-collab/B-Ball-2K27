@@ -114,12 +114,28 @@ for n, char in enumerate(text):
 
 image = png_bytes(pixels, W, H)
 (ROOT / "assets" / "icon.png").write_bytes(image)
-# ICO embeds a 256px PNG for Windows Vista and newer (0 width/height means 256).
-ico_image = png_bytes(resized_pixels(256), 256, 256)
+# Use a classic 32-bit DIB ICO for compatibility with Windows resource editors.
+icon_size = 256
+icon_pixels = resized_pixels(icon_size)
+xor_bitmap = bytearray()
+mask_bitmap = bytearray()
+for y in range(icon_size - 1, -1, -1):
+    row_mask = bytearray(icon_size // 8)
+    for x in range(icon_size):
+        i = (y * icon_size + x) * 4
+        red, green, blue, alpha = icon_pixels[i : i + 4]
+        xor_bitmap.extend((blue, green, red, alpha))
+        if alpha < 128:
+            row_mask[x // 8] |= 1 << (7 - (x % 8))
+    mask_bitmap.extend(row_mask)
+bitmap = struct.pack(
+    "<IiiHHIIiiII", 40, icon_size, icon_size * 2, 1, 32, 0,
+    len(xor_bitmap), 0, 0, 0, 0
+) + xor_bitmap + mask_bitmap
 (ROOT / "assets" / "icon.ico").write_bytes(
     struct.pack("<HHH", 0, 1, 1)
-    + struct.pack("<BBBBHHII", 0, 0, 0, 0, 1, 32, len(ico_image), 22)
-    + ico_image
+    + struct.pack("<BBBBHHII", 0, 0, 0, 0, 1, 32, len(bitmap), 22)
+    + bitmap
 )
 
 # Android launcher densities; adaptive icons reference the foreground variants.
