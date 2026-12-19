@@ -8,7 +8,7 @@
   "scripts": {
     "build:web": "node scripts/copy-web.cjs",
     "start": "npm run build:web && electron .",
-    "package:win": "npm run build:web && electron-builder --win nsis portable",
+    "package:win": "npm run build:web && electron-builder --win nsis portable --publish never",
     "package:android": "npm run build:web && cap sync android",
     "android:debug": "npm run package:android && node scripts/run-gradle.cjs assembleDebug",
     "android:release": "npm run package:android && node scripts/run-gradle.cjs assembleRelease"
