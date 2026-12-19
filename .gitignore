@@ -1,0 +1,20 @@
+# Node/Electron dependencies and outputs
+node_modules/
+release/
+www/
+
+# Generated Capacitor web bundle
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/assets/cordova.plugins.js
+android/app/src/main/assets/cordova_plugins.js
+android/app/build/
+android/.gradle/
+android/local.properties
+*.keystore
+*.jks
+.DS_Store
+
+__pycache__/
+*.py[cod]

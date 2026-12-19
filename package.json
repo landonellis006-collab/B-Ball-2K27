@@ -1,0 +1,70 @@
+{
+  "name": "b-ball-2k27",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B-Ball 2K27 single-player basketball game",
+  "author": "B-Ball 2K27",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build:web": "node scripts/copy-web.cjs",
+    "start": "npm run build:web && electron .",
+    "package:win": "npm run build:web && electron-builder --win nsis portable",
+    "package:android": "npm run build:web && cap sync android",
+    "android:debug": "npm run package:android && node scripts/run-gradle.cjs assembleDebug",
+    "android:release": "npm run package:android && node scripts/run-gradle.cjs assembleRelease"
+  },
+  "overrides": {
+    "glob": "^15.0.9",
+    "minimatch": "^11.0.19",
+    "semver": "^7.8.6",
+    "tar": "^8.1.10"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.bball2k27.game",
+    "productName": "B-Ball 2K27",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "desktop/**/*",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "B-Ball-2K27-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "B-Ball-2K27-${version}-Portable-${arch}.${ext}"
+    }
+  }
+}
