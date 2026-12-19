@@ -1,0 +1,15 @@
+{
+  "appId": "com.bball2k27.game",
+  "appName": "B-Ball 2K27",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#080b12"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "backgroundColor": "#080b12"
+    }
+  }
+}
