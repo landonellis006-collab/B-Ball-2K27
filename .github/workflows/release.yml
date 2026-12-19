@@ -25,7 +25,14 @@ jobs:
           $env:RELEASE_VERSION = $env:GITHUB_REF_NAME -replace '^v', ''
           node scripts/set-version.cjs
       - run: npm ci
-      - run: npm run package:win
+      - name: Package Windows app
+        shell: pwsh
+        run: |
+          npm run package:win 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\\electron-builder.log"
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content "$env:RUNNER_TEMP\\electron-builder.log" -Tail 18 | ForEach-Object { Write-Output "::error::$($_)" }
+            exit $LASTEXITCODE
+          }
       - uses: actions/upload-artifact@v7
         with:
           name: windows-packages
