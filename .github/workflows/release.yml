@@ -28,11 +28,18 @@ jobs:
       - name: Package Windows app
         shell: pwsh
         run: |
-          npm run package:win 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\\electron-builder.log"
+          npm run package:win 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\electron-builder.log"
           if ($LASTEXITCODE -ne 0) {
-            Get-Content "$env:RUNNER_TEMP\\electron-builder.log" -Tail 18 | ForEach-Object { Write-Output "::error::$($_)" }
+            Get-Content "$env:RUNNER_TEMP\electron-builder.log" -Tail 60 | ForEach-Object { Write-Output "::error::$($_)" }
             exit $LASTEXITCODE
           }
+      - name: Preserve Windows build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-build-log
+          path: ${{ runner.temp }}/electron-builder.log
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         with:
           name: windows-packages
